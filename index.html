@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Harsshad P A · AI automation, backend, security</title>
+  <meta name="description" content="Harsshad P A is a B.Tech IT student in Chennai building AI automation and backend tools, with a focus on systems whose output you can check.">
+  <meta name="theme-color" content="#f3efe6">
+  <meta property="og:title" content="Harsshad P A">
+  <meta property="og:description" content="AI automation, backend and security projects. Tools that show their working.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231c1b18'/%3E%3Cpath d='M9 8v16M23 8v16M9 16h14' stroke='%23f3efe6' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#top">Skip to content</a>
+
+<div class="shell">
+
+  <aside class="rail">
+    <div class="rail-inner">
+      <a class="name" href="#top">Harsshad P&nbsp;A</a>
+      <p class="rail-line">Student in Chennai. AI automation, backend, security.</p>
+
+      <nav aria-label="Sections">
+        <ol class="nav">
+          <li><a href="#about"><span>01</span> About</a></li>
+          <li><a href="#work"><span>02</span> Work</a></li>
+          <li><a href="#now"><span>03</span> Right now</a></li>
+          <li><a href="#tools"><span>04</span> Tools</a></li>
+          <li><a href="#contact"><span>05</span> Contact</a></li>
+        </ol>
+      </nav>
+
+      <div class="rail-foot">
+        <p class="status"><i aria-hidden="true"></i> Looking for an internship</p>
+        <p class="clock mono">Chennai <time id="clock">--:--</time></p>
+        <button class="theme" id="theme" type="button" aria-label="Switch colour theme">Light / dark</button>
+      </div>
+    </div>
+  </aside>
+
+  <main id="top">
+
+    <!-- 01 -->
+    <section id="about" class="hero">
+      <p class="eyebrow mono">01 · About</p>
+      <h1>I build AI automation and backend tools, and I like being able to <span class="scribble">check the result.</span></h1>
+
+      <div class="hero-grid">
+        <div class="prose">
+          <p>I'm a B.Tech IT student at Sathyabama in Chennai (2025–2029). Most of what I make starts with a question I can't leave alone: how would you know this is safe, or correct, or hasn't been tampered with?</p>
+          <p>So the projects below show their working. A sandbox that tests an AI agent's package install before it runs. An evidence log that visibly breaks if someone edits it. A recovery planner that explains every number it gives you.</p>
+          <p>I'm teaching myself security through CTF and lab work, and I'd like my first internship to be somewhere that builds automation or backend systems and cares how they fail.</p>
+        </div>
+        <figure class="art">
+          <img class="for-light" src="assets/orb-light.png" alt="A ringed planet drawn in dots" width="520" height="520">
+          <img class="for-dark" src="assets/orb-dark.png" alt="" aria-hidden="true" width="520" height="520">
+          <figcaption class="mono">Dithered in Python. Dots, no gradients.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- 02 -->
+    <section id="work">
+      <div class="sec-head">
+        <p class="eyebrow mono">02 · Work</p>
+        <h2>Things I've built</h2>
+        <p class="sec-sub">Most are hackathon or challenge builds, so I've noted what each one is honest about. Open a row for the detail.</p>
+      </div>
+
+      <div class="work">
+
+        <details open>
+          <summary>
+            <span class="num mono">01</span>
+            <span class="title">Shadow-Run<small>Tests an AI agent's <code>pip install</code> in a sandbox before it's allowed to run.</small></span>
+            <span class="when mono">2026</span>
+          </summary>
+          <div class="detail">
+            <div class="prose">
+              <p>AI coding agents install packages on their own, so a malicious package can read secrets or phone home before a person ever looks. Shadow-Run installs the package first inside a locked-down Docker container full of fake secrets and traces its system calls with strace. A fixed policy then decides allow, block or escalate. No LLM is involved in that decision.</p>
+              <p>It keeps a tamper-evident audit log and has a live dashboard.</p>
+              <p class="honest"><b>Honest part.</b> The benchmark is small and written by me, and everything runs in simulation. It lowers the risk of a bad install. It doesn't prove safety.</p>
+            </div>
+            <dl class="meta">
+              <dt>Stack</dt><dd>Python, Docker, strace</dd>
+              <dt>Links</dt><dd><a href="https://github.com/harsshadmax/shadowrun3">Source on GitHub</a></dd>
+            </dl>
+          </div>
+        </details>
+
+        <details>
+          <summary>
+            <span class="num mono">02</span>
+            <span class="title">SAEC-Guard<small>A tamper-evident chain of custody for medico-legal evidence.</small></span>
+            <span class="when mono">2026</span>
+          </summary>
+          <div class="detail">
+            <div class="prose">
+              <p>After an examination, evidence passes from a medical officer to the police to a forensic lab. The protocols for that exist; proving they were followed is the hard part. SAEC-Guard gives each handoff a signed QR seal and chains every event to the one before, so an edit fails a visible integrity check and shows where it broke.</p>
+              <p>The medical officer follows a fixed collection sequence that can't be skipped, and the app works offline with role-based access. I built it in a single sitting for VMEDITHON 3.0 at VIT Chennai (Bio × Engineering track).</p>
+              <p class="honest"><b>Honest part.</b> Demonstration prototype with synthetic data only. Not for real case material.</p>
+            </div>
+            <dl class="meta">
+              <dt>Stack</dt><dd>TypeScript, Next.js, Tailwind</dd>
+              <dt>Links</dt><dd><a href="https://shpp1.vercel.app">Live demo</a> · <a href="https://github.com/harsshadmax/shpp1">Source</a></dd>
+            </dl>
+          </div>
+        </details>
+
+        <details>
+          <summary>
+            <span class="num mono">03</span>
+            <span class="title">DisruptionIQ<small>Turns a delayed shipment into a ranked list of orders at risk and costed recovery options.</small></span>
+            <span class="when mono">2026</span>
+          </summary>
+          <div class="detail">
+            <div class="prose">
+              <p>It takes shipment and stock data (CSV, JSON, or a signed carrier webhook), spots late shipments and shortages with fixed rules, and scores each affected order from 0 to 100 using five weighted factors, with a "why?" breakdown you can open. It then builds four recovery options with their costs and walks the chosen one through a controlled approval. Every step goes to a tamper-evident audit log.</p>
+              <p>The rule I held myself to: AI advises, logic decides. Every number comes from tested code, and the optional AI layer only writes text about figures already computed. With no API key the product works the same, using template text.</p>
+              <p class="honest"><b>Honest part.</b> All data is synthetic. The free API host sleeps when idle, so the first request can take about a minute.</p>
+            </div>
+            <dl class="meta">
+              <dt>Stack</dt><dd>Python API, TypeScript web app</dd>
+              <dt>Links</dt><dd><a href="https://disruptioniq-sigma.vercel.app">Live demo</a> · <a href="https://github.com/harsshadmax/disruptioniq11">Source</a></dd>
+            </dl>
+          </div>
+        </details>
+
+        <details>
+          <summary>
+            <span class="num mono">04</span>
+            <span class="title">FloodPath-Care<small>Compares ordinary and flood-aware routing to maternity care, replaying Chennai 2015.</small></span>
+            <span class="when mono">2026</span>
+          </summary>
+          <div class="detail">
+            <div class="prose">
+              <p>Built for the Seva First Innovation Challenge (Track A). It replays the 2015 Chennai floods and compares shortest-path routing with flood-aware routing to emergency maternal-care facilities. Views include KPI charts, a route explorer with plain-language explanations, an audit log, an isolation-priority view by ward (Census 2011 populations, 155 wards), and CSV and JSON export.</p>
+              <p class="honest"><b>Honest part.</b> It's a simulation, not a predictor or a dispatch system. The README lists four standing data gaps, including that no verified public list of facilities or ambulance data exists. Tamil and Hindi text are draft translations awaiting review.</p>
+            </div>
+            <dl class="meta">
+              <dt>Stack</dt><dd>Python</dd>
+              <dt>Links</dt><dd><a href="https://github.com/harsshadmax/floodpath2">Source on GitHub</a></dd>
+            </dl>
+          </div>
+        </details>
+
+        <details>
+          <summary>
+            <span class="num mono">05</span>
+            <span class="title">Worksetu<small>Dispatch and payouts for workers organised into local cooperatives.</small></span>
+            <span class="when mono">2026</span>
+          </summary>
+          <div class="detail">
+            <div class="prose">
+              <p>Customers book home services such as plumbing, electrical work and caregiving. A dispatch engine matches each booking to nearby, available, verified workers, offers it to them in sequence, and follows the job through acceptance, completion, review and wallet payout. There are three roles: customer, cooperative worker and platform admin, who handles verification and monitors dispatch.</p>
+              <p class="honest"><b>Honest part.</b> A hackathon prototype, around 75% functional. The repo has a KNOWN_ISSUES file and says plainly that it isn't production-ready.</p>
+            </div>
+            <dl class="meta">
+              <dt>Stack</dt><dd>TypeScript</dd>
+              <dt>Links</dt><dd><a href="https://worksetu-mobile.vercel.app">Mobile demo</a> · <a href="https://github.com/harsshadmax/worksetu">Source</a></dd>
+            </dl>
+          </div>
+        </details>
+
+        <details>
+          <summary>
+            <span class="num mono">06</span>
+            <span class="title">Local RAG with n8n<small>Upload PDFs and ask questions; nothing leaves your machine.</small></span>
+            <span class="when mono">2026</span>
+          </summary>
+          <div class="detail">
+            <div class="prose">
+              <p>A fully local retrieval pipeline. Ollama runs a small model (qwen2:0.5b) and the embeddings (all-minilm), Qdrant stores the vectors, and two n8n workflows handle ingest and chat. A setup script pulls the Docker images and models once; after that it runs offline.</p>
+            </div>
+            <dl class="meta">
+              <dt>Stack</dt><dd>Ollama, Qdrant, n8n, Docker</dd>
+              <dt>Links</dt><dd><a href="https://github.com/harsshadmax/rag-one-">Source on GitHub</a></dd>
+            </dl>
+          </div>
+        </details>
+
+        <details>
+          <summary>
+            <span class="num mono">07</span>
+            <span class="title">TechBreak<small>A token economy that rewards focus sessions and real breaks.</small></span>
+            <span class="when mono">2026</span>
+          </summary>
+          <div class="detail">
+            <div class="prose">
+              <p>You earn tokens for focus sessions and mindful breaks, then spend them on avatar items, perks or donation pledges. The API is Node and Express on MongoDB with a token engine that keeps a balanced ledger; the client is React with Tailwind. I started with a Flutter client and replaced it with the web app.</p>
+            </div>
+            <dl class="meta">
+              <dt>Stack</dt><dd>React, TypeScript, Express, MongoDB</dd>
+              <dt>Links</dt><dd><a href="https://github.com/harsshadmax/techbreak1">Source on GitHub</a></dd>
+            </dl>
+          </div>
+        </details>
+
+        <details>
+          <summary>
+            <span class="num mono">08</span>
+            <span class="title">RollCall<small>Attendance and CGPA tracker for my college's rules.</small></span>
+            <span class="when mono">2026</span>
+          </summary>
+          <div class="detail">
+            <div class="prose">
+              <p>A mobile-first web app for Sathyabama students. You log classes by hand and it tells you how many you can skip, or must attend, to stay at 80% (100% for labs), and it calculates GPA and CGPA on the official scale. Manual entry only: no ERP connection, no scraping, no credentials.</p>
+              <p class="honest"><b>Honest part.</b> Still in progress. The attendance and GPA logic is unit-tested; Supabase sign-in and the database are the next phase.</p>
+            </div>
+            <dl class="meta">
+              <dt>Stack</dt><dd>Next.js, TypeScript, Supabase</dd>
+              <dt>Links</dt><dd><a href="https://rollcall1.vercel.app">Live app</a> · <a href="https://github.com/harsshadmax/rollcall1">Source</a></dd>
+            </dl>
+          </div>
+        </details>
+
+      </div>
+
+      <h3 class="earlier-h">Earlier and smaller</h3>
+      <ul class="earlier">
+        <li><b>CyberRebel666</b> · an encryption and decryption site I made to understand password handling and basic cryptography. HTML, CSS, JavaScript. <a href="https://github.com/harsshadmax/cyberrebel1">Source</a></li>
+        <li><b>Wisher</b> · interactive birthday-wish pages, built and deployed in a few versions.</li>
+      </ul>
+    </section>
+
+    <!-- 03 -->
+    <section id="now">
+      <div class="sec-head">
+        <p class="eyebrow mono">03 · Right now</p>
+        <h2>What I'm working on</h2>
+      </div>
+      <div class="cols">
+        <div class="prose">
+          <p>Building domain-specific RAG pipelines, past the local demo above.</p>
+          <p>Writing n8n workflows and agent automations.</p>
+          <p>Fine-tuning open-source models for security workflows.</p>
+        </div>
+        <div class="prose">
+          <p>Learning web security through TryHackMe and Hack The Box labs, and CTF cryptography for fun.</p>
+          <p>Studying B.Tech Information Technology at Sathyabama, 2025–2029.</p>
+          <p>Next on my certification list: eJPT and Security+. I'm working toward them, not holding them.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 -->
+    <section id="tools">
+      <div class="sec-head">
+        <p class="eyebrow mono">04 · Tools</p>
+        <h2>What I reach for</h2>
+        <p class="sec-sub">Grouped by how much I've actually used them, rather than scored out of 100.</p>
+      </div>
+      <dl class="tools">
+        <div><dt>Most often</dt><dd>Python, TypeScript, FastAPI, Next.js, React, Express, MongoDB, Docker, Git</dd></div>
+        <div><dt>Comfortable</dt><dd>JavaScript, Tailwind, Supabase, Firebase, Vite, Jest and Vitest, Linux and Bash, Ollama, Qdrant, n8n, Vercel, Render. Some Java, C and Dart from coursework.</dd></div>
+        <div><dt>Learning</dt><dd>PyTorch and Hugging Face for fine-tuning; Burp Suite, Wireshark, Nmap and Kali for security labs; AWS basics.</dd></div>
+      </dl>
+    </section>
+
+    <!-- 05 -->
+    <section id="contact">
+      <div class="sec-head">
+        <p class="eyebrow mono">05 · Contact</p>
+        <h2>Say hello</h2>
+      </div>
+      <p class="contact-lead">Email is the quickest way to reach me.</p>
+      <ul class="links">
+        <li><a class="big" href="mailto:harsshadpa@gmail.com">harsshadpa@gmail.com</a></li>
+        <li><a href="https://github.com/harsshadmax">GitHub</a> <span class="mono">harsshadmax</span></li>
+        <li><a href="https://www.linkedin.com/in/harsshad-p-215000370">LinkedIn</a> <span class="mono">harsshad-p-215000370</span></li>
+        <li><a href="https://www.dropbox.com/scl/fi/sz9ik2vxneqddsefgbhki/harsshadresume.pdf?rlkey=vhhodng0b44y9hhgtzc7mh7yy&amp;st=cg4rs8bf&amp;dl=0">Résumé</a> <span class="mono">PDF</span></li>
+      </ul>
+    </section>
+
+    <footer>
+      <p>Written by hand. Set in Newsreader and IBM Plex Mono.</p>
+      <p class="mono">Last updated November 2026</p>
+    </footer>
+
+  </main>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
